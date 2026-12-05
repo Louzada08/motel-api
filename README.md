@@ -1,8 +1,8 @@
 # Motel — API .NET 10
 
 Reescrita do backend do sistema de gestão de motel (legado em ASP.NET Web Forms / .NET Framework,
-pasta `motel`). A API usa **o mesmo banco SQL Server (BDLOVEIN)**, sem alterar o schema, para que os dois
-sistemas convivam durante a migração.
+pasta `motel`, já descontinuado). A API usa **o mesmo banco SQL Server (BDLOVEIN)**; a única alteração de schema
+é o aumento da coluna de senha (`database/scripts/001_aumentar_coluna_senha.sql`).
 
 ## Estrutura
 
@@ -14,7 +14,7 @@ src/
   Motel.Infra         EF Core mapeado para o banco legado, repositórios, senha legada/PBKDF2, JWT
   Motel.InfraIOC      Raiz de composição: injeção de dependência, autenticação e políticas
   Motel.Logs          Serilog, correlation id e log de requisições
-  Motel.API           Controllers REST, tratamento de erros (ProblemDetails), OpenAPI/Scalar
+  Motel.API           Controllers REST, tratamento de erros (ProblemDetails), OpenAPI/Swagger UI
   Motel.Tests         xUnit: domínio, casos de uso, segurança e mapeamento EF
 ```
 
@@ -32,7 +32,11 @@ Dependências (de fora para dentro): `API → InfraIOC → Infra → Application
 
 ## Como executar
 
-Pré-requisito: SDK .NET 10 (fixado em `global.json`).
+Pré-requisitos:
+
+- SDK .NET 10 (fixado em `global.json`);
+- no banco, o script `database/scripts/001_aumentar_coluna_senha.sql` executado uma vez. Ele é necessário para a
+  migração automática das senhas legadas para PBKDF2, que vem habilitada (ver `docs/MIGRACAO.md`).
 
 ```bash
 cd src/Motel.API
@@ -41,7 +45,7 @@ dotnet user-secrets set "Jwt:ChaveSecreta" "<no mínimo 32 caracteres aleatório
 dotnet run
 ```
 
-Em desenvolvimento, a documentação interativa fica em `/scalar/v1` e o OpenAPI em `/openapi/v1.json`.
+Em desenvolvimento, o Swagger UI fica em `/swagger` e o OpenAPI em `/openapi/v1.json`.
 Health check: `/health`. Em produção, configure por variáveis de ambiente
 (`ConnectionStrings__MotelDb`, `Jwt__ChaveSecreta`). **Nunca grave credenciais no appsettings.**
 
