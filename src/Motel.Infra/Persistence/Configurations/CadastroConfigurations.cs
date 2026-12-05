@@ -74,8 +74,8 @@ internal sealed class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
         builder.Property(u => u.Id).HasColumnName("LOGIN_USER_ID").UseIdentityColumn();
         builder.Property(u => u.NomeGrupo).HasColumnName("LOGIN_GROUP_NAME").HasMaxLength(60).IsRequired();
         builder.Property(u => u.Login).HasColumnName("LOGIN_USER_LOGIN").HasMaxLength(40).IsRequired();
-        // varchar(40) no legado. Para gravar hashes PBKDF2 é preciso aumentar a coluna (ver docs/MIGRACAO.md).
-        builder.Property(u => u.SenhaHash).HasColumnName("LOGIN_USER_PASSWORD").IsRequired();
+        // varchar(200) após database/scripts/001_aumentar_coluna_senha.sql (era varchar(40) no legado).
+        builder.Property(u => u.SenhaHash).HasColumnName("LOGIN_USER_PASSWORD").HasMaxLength(200).IsRequired();
         builder.Property(u => u.Nome).HasColumnName("LOGIN_USER_NAME").HasMaxLength(60).IsRequired();
         builder.Property(u => u.Email).HasColumnName("LOGIN_USER_EMAIL").HasMaxLength(60);
         builder.Property(u => u.Turno).HasColumnName("LOGIN_USER_TURNO").HasMaxLength(2);

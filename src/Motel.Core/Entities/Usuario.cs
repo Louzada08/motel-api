@@ -14,6 +14,18 @@ public sealed class Usuario
 
     private Usuario() { }
 
+    public static Usuario Criar(string login, string nome, string senhaHash, string nomeGrupo)
+    {
+        var usuario = new Usuario
+        {
+            Login = Common.Guard.TextoObrigatorio(login, "Login", 40),
+            Nome = Common.Guard.TextoObrigatorio(nome, "Nome", 60),
+            NomeGrupo = Common.Guard.TextoObrigatorio(nomeGrupo, "Grupo", 60),
+        };
+        usuario.AlterarSenhaHash(senhaHash);
+        return usuario;
+    }
+
     public void AlterarSenhaHash(string novoHash)
     {
         if (string.IsNullOrWhiteSpace(novoHash))

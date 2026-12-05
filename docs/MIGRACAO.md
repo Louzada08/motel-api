@@ -58,16 +58,20 @@ O legado grava as senhas com um algoritmo reversível e chave fixa (`Crypt.Encri
 **Isso não é seguro.** A API:
 
 - confere as senhas nesse formato (o porte é testado contra uma cópia literal do algoritmo original);
-- se `Seguranca:MigrarSenhasLegadas = true`, regrava a senha em PBKDF2-SHA256 no primeiro login bem-sucedido.
+- regrava a senha em PBKDF2-SHA256 no primeiro login bem-sucedido. A migração vem **habilitada**
+  (`Seguranca:MigrarSenhasLegadas = true`), porque o sistema Web Forms foi descontinuado.
 
-Para habilitar a migração, primeiro aumente a coluna (o hash PBKDF2 tem ~85 caracteres):
+**Antes de publicar a API**, execute no banco o script
+[`database/scripts/001_aumentar_coluna_senha.sql`](../database/scripts/001_aumentar_coluna_senha.sql).
+Ele aumenta `LOGIN_USER_PASSWORD` de `varchar(40)` para `varchar(200)`, já que o hash PBKDF2 tem cerca de 85 caracteres.
+O script pode ser executado mais de uma vez, não apaga dados e, no final, mostra quantos usuários ainda estão com senha legada.
 
-```sql
-ALTER TABLE TB_LOGIN_USER ALTER COLUMN LOGIN_USER_PASSWORD varchar(200) NOT NULL;
-```
+Se a API subir sem o script, o login continua funcionando: a falha ao gravar o novo hash é registrada no log
+como erro, e a migração é tentada de novo no próximo login.
 
-> Atenção: depois de migrado, o usuário **não entra mais no sistema Web Forms**. Só habilite quando o legado
-> não for mais usado para login.
+O formato legado só deixa de existir quando todos os usuários tiverem entrado pelo menos uma vez. Quem não entra há muito
+tempo continua com a senha reversível no banco. Para eliminar esse resto, defina uma senha nova para esses usuários
+(a consulta no final do script mostra quantos ainda faltam).
 
 ## Segredos
 

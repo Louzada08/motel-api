@@ -7,11 +7,11 @@ public sealed class SegurancaOptions
     public const string Secao = "Seguranca";
 
     /// <summary>
-    /// Quando true, regrava em PBKDF2 a senha legada de quem fizer login com sucesso.
-    /// Exige LOGIN_USER_PASSWORD com pelo menos 100 caracteres. Depois de migrado, o usuário
-    /// não entra mais no sistema WebForms antigo.
+    /// Quando true (padrão), regrava em PBKDF2 a senha legada de quem fizer login com sucesso.
+    /// Exige LOGIN_USER_PASSWORD varchar(200), criada por database/scripts/001_aumentar_coluna_senha.sql.
+    /// O sistema Web Forms foi descontinuado; senhas migradas não funcionam mais nele.
     /// </summary>
-    public bool MigrarSenhasLegadas { get; set; }
+    public bool MigrarSenhasLegadas { get; set; } = true;
 
     [Range(100_000, 2_000_000)]
     public int IteracoesPbkdf2 { get; set; } = 210_000;

@@ -38,6 +38,16 @@ public class MapeamentoEfTests
     }
 
     [Fact]
+    public void Coluna_de_senha_comporta_hash_pbkdf2()
+    {
+        using var contexto = CriarContexto();
+        var senha = contexto.Model.FindEntityType(typeof(Usuario))!.FindProperty(nameof(Usuario.SenhaHash))!;
+
+        Assert.Equal("LOGIN_USER_PASSWORD", senha.GetColumnName());
+        Assert.Equal(200, senha.GetMaxLength());
+    }
+
+    [Fact]
     public void Script_do_modelo_e_gerado_sem_erros()
     {
         using var contexto = CriarContexto();

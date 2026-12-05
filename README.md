@@ -32,7 +32,11 @@ Dependências (de fora para dentro): `API → InfraIOC → Infra → Application
 
 ## Como executar
 
-Pré-requisito: SDK .NET 10 (fixado em `global.json`).
+Pré-requisitos:
+
+- SDK .NET 10 (fixado em `global.json`);
+- no banco, o script `database/scripts/001_aumentar_coluna_senha.sql` executado uma vez. Ele é necessário para a
+  migração automática das senhas legadas para PBKDF2, que vem habilitada (ver `docs/MIGRACAO.md`).
 
 ```bash
 cd src/Motel.API
