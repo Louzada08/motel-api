@@ -1,8 +1,8 @@
 # Motel — API .NET 10
 
 Reescrita do backend do sistema de gestão de motel (legado em ASP.NET Web Forms / .NET Framework,
-pasta `motel`). A API usa **o mesmo banco SQL Server (BDLOVEIN)**, sem alterar o schema, para que os dois
-sistemas convivam durante a migração.
+pasta `motel`, já descontinuado). A API usa **o mesmo banco SQL Server (BDLOVEIN)**; a única alteração de schema
+é o aumento da coluna de senha (`database/scripts/001_aumentar_coluna_senha.sql`).
 
 ## Estrutura
 
