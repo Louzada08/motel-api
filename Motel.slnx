@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Motel.API/Motel.API.csproj" />
+    <Project Path="src/Motel.Application/Motel.Application.csproj" />
+    <Project Path="src/Motel.Core/Motel.Core.csproj" />
+    <Project Path="src/Motel.Infra/Motel.Infra.csproj" />
+    <Project Path="src/Motel.InfraIOC/Motel.InfraIOC.csproj" />
+    <Project Path="src/Motel.Logs/Motel.Logs.csproj" />
+    <Project Path="src/Motel.Tests/Motel.Tests.csproj" />
+  </Folder>
+</Solution>
