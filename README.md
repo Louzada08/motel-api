@@ -14,7 +14,7 @@ src/
   Motel.Infra         EF Core mapeado para o banco legado, repositórios, senha legada/PBKDF2, JWT
   Motel.InfraIOC      Raiz de composição: injeção de dependência, autenticação e políticas
   Motel.Logs          Serilog, correlation id e log de requisições
-  Motel.API           Controllers REST, tratamento de erros (ProblemDetails), OpenAPI/Scalar
+  Motel.API           Controllers REST, tratamento de erros (ProblemDetails), OpenAPI/Swagger UI
   Motel.Tests         xUnit: domínio, casos de uso, segurança e mapeamento EF
 ```
 
@@ -45,7 +45,7 @@ dotnet user-secrets set "Jwt:ChaveSecreta" "<no mínimo 32 caracteres aleatório
 dotnet run
 ```
 
-Em desenvolvimento, a documentação interativa fica em `/scalar/v1` e o OpenAPI em `/openapi/v1.json`.
+Em desenvolvimento, o Swagger UI fica em `/swagger` e o OpenAPI em `/openapi/v1.json`.
 Health check: `/health`. Em produção, configure por variáveis de ambiente
 (`ConnectionStrings__MotelDb`, `Jwt__ChaveSecreta`). **Nunca grave credenciais no appsettings.**
 

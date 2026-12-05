@@ -4,7 +4,6 @@ using Motel.API.Infra;
 using Motel.Application.Common;
 using Motel.InfraIOC;
 using Motel.Logs;
-using Scalar.AspNetCore;
 using Serilog;
 
 LogsExtensions.CriarLoggerInicial();
@@ -51,7 +50,12 @@ try
     if (app.Environment.IsDevelopment())
     {
         app.MapOpenApi();
-        app.MapScalarApiReference(o => o.WithTitle("Motel API"));
+        app.UseSwaggerUI(o =>
+        {
+            o.SwaggerEndpoint("/openapi/v1.json", "Motel API v1");
+            o.DocumentTitle = "Motel API";
+            o.EnablePersistAuthorization();
+        });
     }
     else
     {
